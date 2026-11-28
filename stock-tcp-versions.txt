@@ -1,0 +1,14 @@
+# Nmap 7.94SVN scan initiated Fri Nov 27 21:56:43 2026 as: nmap -sV -p80,1990,8200,20005,33344 -Pn -oN stock-tcp-versions.txt 192.168.1.250
+Nmap scan report for _gateway (192.168.1.250)
+Host is up (0.00027s latency).
+
+PORT      STATE SERVICE    VERSION
+80/tcp    open  tcpwrapped
+1990/tcp  open  tcpwrapped
+8200/tcp  open  tcpwrapped
+20005/tcp open  btx?
+33344/tcp open  netusb     TRENDnet NetUSB 1.02.64
+MAC Address: xx:xx:xx:xx:xx:xx (Netgear)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Nov 27 21:56:50 2026 -- 1 IP address (1 host up) scanned in 7.34 seconds

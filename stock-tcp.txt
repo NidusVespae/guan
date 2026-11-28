@@ -1,0 +1,13 @@
+# Nmap 7.94SVN scan initiated Fri Nov 27 21:48:11 2026 as: nmap -sS -p- -T4 -Pn -oN stock-tcp.txt 192.168.1.250
+Nmap scan report for _gateway (192.168.1.250)
+Host is up (0.00047s latency).
+Not shown: 65530 closed tcp ports (reset)
+PORT      STATE SERVICE
+80/tcp    open  http
+1990/tcp  open  stun-p1
+8200/tcp  open  trivnet1
+20005/tcp open  btx
+33344/tcp open  unknown
+MAC Address: xx:xx:xx:xx:xx:xx (Netgear)
+
+# Nmap done at Fri Nov 27 21:48:14 2026 -- 1 IP address (1 host up) scanned in 2.28 seconds

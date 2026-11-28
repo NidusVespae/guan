@@ -1,0 +1,10 @@
+# Nmap 7.94SVN scan initiated Fri Nov 27 23:54:09 2026 as: nmap -sS -p- -T4 -Pn -oN ft-tcp.txt 192.168.1.1
+Nmap scan report for _gateway (192.168.1.1)
+Host is up (0.00081s latency).
+Not shown: 65533 closed tcp ports (reset)
+PORT    STATE SERVICE
+53/tcp  open  domain
+443/tcp open  https
+MAC Address: xx:xx:xx:xx:xx:xx (Netgear)
+
+# Nmap done at Fri Nov 27 23:54:13 2026 -- 1 IP address (1 host up) scanned in 3.81 seconds
