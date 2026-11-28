@@ -1,0 +1,7 @@
+# Firmware images: other people's files, 16 MB each. Re-download + verify via hashes/SHA256SUMS.
+*.chk
+*.trx
+*.zip
+*.bin
+# Router config backups contain password hashes and Wi-Fi keys. Never commit.
+*.cfg

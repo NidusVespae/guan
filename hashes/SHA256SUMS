@@ -1,0 +1,8 @@
+# FreshTomato 2026.5 (published SHA256SUM matched for both zips; no signature is published)
+4eee3de6478acfe5587c6be6f0ac56c600393a508e8d55c99d3cbe261a52dd02  freshtomato-EX7000-K26ARM-2026.5-initial-64K.zip
+3cc580b54085b28d4056bc7fff4e8ac8e618ba3bb812ee6307a3e97bf90250f0  freshtomato-EX7000-K26ARM-2026.5-initial-64K.chk
+7e8b1b2e03e6175a02a081248d2b4a048ddb7baacfb634439de617336523abba  freshtomato-EX7000-K26ARM-2026.5-VPN-64K.zip
+a230990bd3c61bcc3a6aaf1f8c869d8f25c70976024bc74b570e76a1095a53e5  freshtomato-EX7000-K26ARM-2026.5-VPN-64K.trx
+# Netgear stock rollback, V1.0.1.112 (built 2022-04-12; Netgear publishes no hash, recorded as downloaded)
+9ba81954053e8e8ab281ddce1d1f12bf616b75ea3afc2f21cf36d2f9eb64709b  EX7000-V1.0.1.112_1.0.196.zip
+b94aa0f4aabd93977fe717963cb087d59a6c80ec6a30b6f8915e78fa26f6a2cc  EX7000-V1.0.1.112_1.0.196.chk
