@@ -104,3 +104,59 @@ sudo nmap -sU --top-ports 100 -T4 -Pn -oN ft-udp.txt 192.168.1.1
 ```
 
 TCP 53, 443. UDP 53, 67. Done.
+
+## 8. Stage 2: segment firewall
+
+Promoting the air-gapped lab router into a firewall between the home network and
+the lab.
+
+### Wiring
+
+- 关's **WAN (port 1)** → a free **LAN** port on the home router. 关 pulls a DHCP
+  lease from the home router and NATs its own LAN out through it. Double-NAT, and
+  it sits *behind* the home gateway — never the internet edge.
+- Lab devices join 关's own Wi-Fi (or its LAN ports). 关 is their gateway.
+
+### Re-open admin, carefully
+
+Stage 1 set Admin Access → "Allow Wireless Access" **off**. Once 关 isn't on the
+end of the cable you reach it from, its admin is then unreachable over Wi-Fi —
+and the only place to flip that setting is the admin page itself, over the cable.
+**Turn "Allow Wireless Access" back on before you pull the wired path.** Learn it
+from the version where this cost a round trip across the house.
+
+### Key-only SSH
+
+SSH back on, key-only, LAN side only: Administration → Admin Access → enable the
+SSH daemon, password login **off**, and paste the client's public key into
+Authorized Keys. No password to guess — you hold the key or you don't.
+
+### The one rule
+
+The lab reaches the internet but never the home network. One `FORWARD` drop does
+it, in Administration → Scripts → Firewall:
+
+```
+iptables -I FORWARD -i br0 -d <home-subnet>/24 -j DROP
+```
+
+`br0` is the lab bridge; `<home-subnet>/24` is the home LAN. Internet traffic has
+a public destination, so it's untouched; only lab→home is dropped. The reverse
+needs no rule — the lab is behind 关's NAT, invisible from the home side.
+
+**Saved is not live.** Scripts → Firewall rules only load when the firewall
+restarts. Reboot 关 (or restart the firewall) after saving, or the rule sits
+there doing nothing while the wall is still open.
+
+### Verify
+
+From a machine on the lab:
+
+```
+ping -c2 <home-router>     # 100% loss — lab can't reach home
+ping -c2 1.1.1.1           # replies — lab still reaches the internet
+```
+
+Check the lab isn't handed IPv6 too (`ip -6 addr`, `ip -6 route show default`);
+if it is, add a matching `ip6tables` drop or the v4 rule is only half the wall.
+On this build IPv6 was off, so v4 was the whole job.
